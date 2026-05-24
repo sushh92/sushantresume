@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushant Saini — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141414;
+      --bg-elevated: #1f1f1f;
+      --bg-card: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #a3a3a3;
+      --netflix-red: #e50914;
+      --netflix-red-hover: #f40612;
+      --row-fade: linear-gradient(90deg, #141414 0%, transparent 4%, transparent 96%, #141414 100%);
+      --hero-gradient: linear-gradient(
+        180deg,
+        rgba(20, 20, 20, 0.1) 0%,
+        rgba(20, 20, 20, 0.7) 55%,
+        #141414 100%
+      ),
+      linear-gradient(90deg, rgba(20, 20, 20, 0.95) 35%, transparent 75%);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 4%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+      transition: background 0.3s;
+    }
+
+    .top-nav.scrolled {
+      background: #141414;
+    }
+
+    .brand {
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+      text-decoration: none;
+      color: var(--netflix-red);
+    }
+
+    .brand-big {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.75rem;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-rest {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.05rem;
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      padding-bottom: 0.12em;
+      color: var(--netflix-red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: var(--netflix-red);
+      color: #fff !important;
+      padding: 0.45rem 1rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      background: var(--netflix-red-hover);
+      color: #fff !important;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      padding: 6rem 4% 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%232a1215'/%3E%3Cstop offset='50%25' style='stop-color:%23141414'/%3E%3Cstop offset='100%25' style='stop-color:%231a0a0c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='800' height='600'/%3E%3Cpath fill='%23e50914' opacity='0.08' d='M0 400 Q200 200 400 350 T800 300 L800 600 L0 600 Z'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center top;
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hero-gradient);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 42rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 2px;
+      color: var(--text);
+    }
+
+    .badge.hot {
+      border-color: var(--netflix-red);
+      color: var(--netflix-red);
+    }
+
+    .hero h1 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(3.5rem, 10vw, 5.5rem);
+      font-weight: 400;
+      line-height: 0.95;
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.02em;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-tagline {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin: 0 0 1.5rem;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-play {
+      background: #fff;
+      color: #000;
+    }
+
+    .btn-play:hover {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-info {
+      background: rgba(109, 109, 110, 0.65);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-info:hover {
+      background: rgba(109, 109, 110, 0.45);
+    }
+
+    /* Rows */
+    .rows {
+      padding: 0 0 4rem;
+    }
+
+    .row {
+      margin-bottom: 2.25rem;
+    }
+
+    .row-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 4%;
+      margin-bottom: 0.75rem;
+    }
+
+    .row-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .row-title span {
+      color: var(--netflix-red);
+      font-weight: 700;
+    }
+
+    .row-explore {
+      font-size: 0.8rem;
+      color: var(--netflix-red);
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    .row-scroll {
+      position: relative;
+    }
+
+    .row-scroll::before,
+    .row-scroll::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4%;
+      max-width: 60px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .row-scroll::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--bg), transparent);
+    }
+
+    .row-scroll::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--bg), transparent);
+    }
+
+    .card-rail {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.25rem 4% 1rem;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Wide screens: Featured, Career, Trending rows fill the row (no dead space). */
+    @media (min-width: 900px) {
+      .card-rail.card-rail--fill {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        overflow-x: visible;
+        gap: 0.65rem;
+      }
+
+      .card-rail.card-rail--fill .card {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+      }
+    }
+
+    .card {
+      flex: 0 0 auto;
+      width: min(280px, 72vw);
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .card:hover {
+      transform: scale(1.06) translateY(-4px);
+      z-index: 5;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .card-thumb {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #3d1518 0%, #1f1f1f 50%, #2a1215 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.5rem;
+      color: rgba(229, 9, 20, 0.35);
+      letter-spacing: 0.05em;
+    }
+
+    .card-thumb.alt {
+      background: linear-gradient(135deg, #1a2a1f 0%, #1f1f1f 50%, #152a2a 100%);
+      color: rgba(255, 255, 255, 0.15);
+    }
+
+    .card-thumb.has-image {
+      padding: 0;
+      display: block;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .card-thumb.has-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-thumb.has-image .thumb-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.75) 100%);
+      pointer-events: none;
+    }
+
+    .card-thumb.has-image .thumb-initial {
+      position: absolute;
+      bottom: 0.4rem;
+      left: 0.55rem;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: #fff;
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .card-thumb.has-image.alt .thumb-shade {
+      background: linear-gradient(180deg, transparent 30%, rgba(20, 40, 35, 0.85) 100%);
+    }
+
+    .card-body {
+      padding: 0.85rem 1rem 1rem;
+    }
+
+    .card-meta {
+      font-size: 0.7rem;
+      color: var(--netflix-red);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.6rem;
+    }
+
+    .skill-pills span {
+      font-size: 0.65rem;
+      padding: 0.2rem 0.45rem;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Detail panel */
+    .detail-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+      backdrop-filter: blur(6px);
+    }
+
+    .detail-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .detail-panel {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -48%) scale(0.96);
+      width: min(520px, 92vw);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #181818;
+      border-radius: 8px;
+      z-index: 201;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s, transform 0.25s;
+    }
+
+    .detail-panel.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .detail-panel-inner {
+      padding: 1.5rem 1.5rem 2rem;
+    }
+
+    .detail-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.25rem;
+      cursor: pointer;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .detail-panel h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+      padding-right: 2.5rem;
+    }
+
+    .detail-panel .detail-meta {
+      color: var(--netflix-red);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .detail-panel p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0 0 1rem;
+    }
+
+    .detail-url {
+      margin: -0.25rem 0 1rem;
+      font-size: 0.95rem;
+    }
+
+    .detail-url a {
+      color: var(--netflix-red);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .detail-url a:hover {
+      text-decoration: underline;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 4%;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* PDF / print: full Netflix layout, no horizontal crop */
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+
+      html,
+      body {
+        background: #141414 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .top-nav {
+        position: static !important;
+        background: #141414 !important;
+        padding: 0.5rem 0 1rem !important;
+        page-break-after: avoid;
+      }
+
+      .nav-links {
+        display: flex !important;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        min-height: auto !important;
+        padding: 1.5rem 0 2rem !important;
+        page-break-after: avoid;
+      }
+
+      .hero-bg {
+        opacity: 0.65;
+      }
+
+      .hero-actions a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .rows {
+        padding-bottom: 1.5rem;
+      }
+
+      .row {
+        margin-bottom: 1.5rem;
+        page-break-inside: auto;
+      }
+
+      .row-header {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        page-break-after: avoid;
+      }
+
+      .row-scroll::before,
+      .row-scroll::after {
+        display: none !important;
+      }
+
+      .card-rail {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        gap: 0.65rem;
+        scroll-snap-type: none;
+      }
+
+      .card {
+        width: calc(50% - 0.35rem) !important;
+        max-width: none !important;
+        transform: none !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .card:hover {
+        transform: none !important;
+      }
+
+      .detail-backdrop,
+      .detail-panel {
+        display: none !important;
+        visibility: hidden !important;
+      }
+
+      footer {
+        page-break-before: avoid;
+        border-top-color: rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    @media print and (max-width: 520px) {
+      .card {
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav" id="nav">
+    <a class="brand" href="#" aria-label="Resume">
+      <span class="brand-big">R</span><span class="brand-rest">esume</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#featured">Featured</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#" id="nav-linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="nav-cta" href="#" id="nav-email">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-badges" id="hero-badges"></div>
+      <h1 id="hero-name">Sushant Saini</h1>
+      <p class="hero-tagline" id="hero-tagline">
+        BCA graduate, strongest in web development, fluent with AI as a craft tool. Marks and numbers never
+        defined me—clarity, execution, and getting the details right do.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-play" href="#" id="btn-resume">▶ Résumé</a>
+        <a class="btn btn-info" href="#featured">ⓘ More info</a>
+        <a class="btn btn-info" href="#" id="btn-linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="rows">
+    <section class="row" id="featured">
+      <div class="row-header">
+        <h2 class="row-title">Featured <span>for you</span></h2>
+        <span class="row-explore">Explore all →</span>
+      </div>
+      <div class="row-scroll">
+        <div class="card-rail card-rail--fill" id="rail-featured"></div>
+      </div>
+    </section>
+
+    <section class="row" id="experience">
+      <div class="row-header">
+        <h2 class="row-title">Because you watched <span>“Career”</span></h2>
+        <span class="row-explore">Experience</span>
+      </div>
+      <div class="row-scroll">
+        <div class="card-rail card-rail--fill" id="rail-experience"></div>
+      </div>
+    </section>
+
+    <section class="row" id="projects">
+      <div class="row-header">
+        <h2 class="row-title">Trending <span>now</span></h2>
+        <span class="row-explore">Projects</span>
+      </div>
+      <div class="row-scroll">
+        <div class="card-rail card-rail--fill" id="rail-projects"></div>
+      </div>
+    </section>
+
+    <section class="row" id="skills">
+      <div class="row-header">
+        <h2 class="row-title">Popular <span>skills</span></h2>
+        <span class="row-explore">Tech stack</span>
+      </div>
+      <div class="row-scroll">
+        <div class="card-rail" id="rail-skills"></div>
+      </div>
+    </section>
+
+    <section class="row" id="education">
+      <div class="row-header">
+        <h2 class="row-title">Watch again <span>— Education</span></h2>
+        <span class="row-explore">Credentials</span>
+      </div>
+      <div class="row-scroll">
+        <div class="card-rail" id="rail-education"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="detail-backdrop" id="detail-backdrop" role="presentation"></div>
+  <aside class="detail-panel" id="detail-panel" aria-modal="true" role="dialog" aria-labelledby="detail-title">
+    <button type="button" class="detail-close" id="detail-close" aria-label="Close">×</button>
+    <div class="detail-panel-inner">
+      <h2 id="detail-title"></h2>
+      <div class="detail-meta" id="detail-meta"></div>
+      <p id="detail-body"></p>
+      <p class="detail-url" id="detail-url-wrap" hidden>
+        <a id="detail-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </p>
+      <ul class="detail-list" id="detail-list" hidden></ul>
+    </div>
+  </aside>
+
+  <footer>
+    <p>© <span id="year"></span> <span id="footer-name">Sushant Saini</span> — Netflix-inspired layout for personal branding only.</p>
+  </footer>
+
+  <script>
+    const DATA = {
+      name: "Sushant Saini",
+      tagline:
+        "BCA graduate, strongest in web development, fluent with AI as a craft tool. Marks and numbers never defined me—clarity, execution, and getting the details right do.",
+      email: "sainisushant987@gmail.com",
+      linkedin: "https://www.linkedin.com/in/sushant-saini-57699a3b3",
+      resumePdf: "Sushant-Saini-Resume.pdf",
+      badges: ["Execution > marks", "Web + AI", "Ship-ready", "Details matter"],
+      featured: [
+        {
+          title: "About Sushant",
+          meta: "Original · Profile",
+          short: "Web-first builder who uses AI deliberately—fast where it helps, precise where it counts.",
+          body: "I'm Sushant Saini. Web development is where I'm most confident: layouts, components, performance, and the polish that makes a product feel finished. I also know how to work with AI tools at a high level—not random prompts, but structured workflows that improve design, code, and delivery without lowering standards.",
+          list: [
+            "Web UI & product thinking",
+            "AI-assisted engineering done responsibly",
+            "Prefers proof in demos over buzzwords",
+          ],
+          thumb: "ABOUT",
+          image:
+            "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "How I work",
+          meta: "Director's cut",
+          short: "Perfection isn't vanity—it's respect for the user and for the craft.",
+          body: "Scores and transcripts don't tell you if someone can ship. I care about follow-through: clear structure, readable code, responsive behavior, and the small interactions people notice. When something is worth doing, I iterate until the execution matches the idea.",
+          list: [
+            "Own the full path from idea to deploy",
+            "Iterate until it feels 'done', not 'good enough'",
+            "Learn in public through real builds",
+          ],
+          thumb: "WHY",
+          image:
+            "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "Stack & focus",
+          meta: "Recommended · Tech",
+          short: "HTML, CSS, JavaScript first—responsive UI, clean structure, and deployable static sites.",
+          body: "I stay close to the platform: semantic markup, modern CSS layout, and JavaScript where interactivity matters. That keeps sites fast to load, easier to maintain, and straightforward to host anywhere.",
+          list: ["HTML5 & CSS (layout, motion, responsive)", "JavaScript (ES6+) for behavior", "Static hosting & simple deploy paths"],
+          thumb: "TECH",
+          image:
+            "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "Let's connect",
+          meta: "Now playing · Contact",
+          short: "Open for roles, freelance web work, and collaborations—reach out directly.",
+          body: "If you want a builder who cares about the details on the frontend and communicates clearly, email or message on LinkedIn. Happy to share more about StudentPro, this portfolio, or a small scoped trial task.",
+          list: ["sainisushant987@gmail.com", "LinkedIn: /in/sushant-saini", "studentpro.in live demo"],
+          thumb: "HI",
+          url: "mailto:sainisushant987@gmail.com",
+          image:
+            "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+      ],
+      experience: [
+        {
+          title: "Independent Web Developer",
+          meta: "Projects · Present",
+          short: "End-to-end web builds: structure, styling, behavior, and deploy-ready handoff.",
+          body: "I take web work seriously—semantic HTML, solid CSS, JavaScript that stays maintainable, and interfaces that behave well on real devices. I use AI to accelerate exploration and boilerplate, then tighten everything by hand so quality stays high.",
+          list: [
+            "Responsive layouts & component-style thinking",
+            "Performance and UX details (not only 'it works')",
+            "Git-based workflow and clean iteration",
+          ],
+          thumb: "WEB",
+          image:
+            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "AI-assisted delivery",
+          meta: "Craft · Ongoing",
+          short: "Deep comfort with modern AI tools for research, drafting, refactors, and documentation.",
+          body: "Knowing 'how to use AI' means knowing limits: verify outputs, keep security in mind, and never outsource judgment. I treat models as leverage for speed and variation—not a substitute for understanding the stack.",
+          list: [
+            "Prompting with clear constraints and context",
+            "Reviewing and testing everything that ships",
+            "Staying current as tools evolve",
+          ],
+          thumb: "AI",
+          image:
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "BCA foundation & projects",
+          meta: "JIMS · Academic",
+          short: "Degree-backed fundamentals plus self-driven builds that go beyond the syllabus.",
+          body: "BCA at Jagannath Institute of Management Sciences gave me structured grounding in applications and software. I paired that with real web projects—so classroom concepts turn into shipped pages and components I can point to.",
+          list: ["Data structures & programming basics", "DBMS & software engineering context", "Portfolio work alongside coursework"],
+          thumb: "JIMS",
+          image:
+            "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "Client-ready delivery",
+          meta: "Mindset · Quality bar",
+          short: "Deadlines, revisions, and handoffs treated like real product work—not throwaway demos.",
+          body: "Whether it is a personal site or something for someone else, I aim for clear scope, visible progress, and a handoff that does not embarrass you in production: readable code, responsive checks, and honest communication when trade-offs appear.",
+          list: ["Scope clarity & iteration", "Responsive & cross-device checks", "Handoff you can maintain or extend"],
+          thumb: "SHIP",
+          image:
+            "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+      ],
+      projects: [
+        {
+          title: "Netflix-style résumé dashboard",
+          meta: "Featured build · 2026",
+          short: "Single-page, cinematic portfolio: rows, cards, modal details—pure HTML/CSS/JS.",
+          body: "This site is an example of how I like to present work: bold visual direction, smooth interactions, and content that is easy to update in one place. Swap the data object and the whole story updates.",
+          list: ["Responsive carousels", "Modal detail panels", "No framework lock-in"],
+          thumb: "CV",
+          image:
+            "https://images.unsplash.com/photo-1574267438682-aa00ed946914?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "StudentPro — studentpro.in",
+          meta: "Live product · Shipped",
+          short: "My live student-focused website: real domain, responsive UI, and content built for everyday student use.",
+          body: "StudentPro is my production website at studentpro.in—designed and built end-to-end for students, with clear navigation, fast-feeling pages, and UI polish you can audit in the browser. It represents how I ship: structure first, then visuals, then iteration until it feels ready for real traffic.",
+          list: [
+            "Public site on studentpro.in",
+            "Responsive layout & student-first UX",
+            "Deployed, maintainable web front end",
+          ],
+          thumb: "SP",
+          url: "https://studentpro.in",
+          image:
+            "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "Open to collaborations",
+          meta: "New season",
+          short: "Available for freelance web work, internships, or product teams that value craft.",
+          body: "If you need someone who sweats the details on the frontend and stays calm in the AI-augmented workflow, reach out at sainisushant987@gmail.com or on LinkedIn.",
+          list: null,
+          thumb: "HIRE",
+          image:
+            "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "Landing pages & microsites",
+          meta: "Short form · High impact",
+          short: "Focused one-pagers and small sites: strong hero, clear sections, fast perceived load.",
+          body: "I like tight briefs: one product, one story, one scroll. Typography hierarchy, spacing rhythm, and CTAs that make sense on mobile and desktop—without loading a heavy framework unless the project needs it.",
+          list: ["Hero + section storytelling", "Mobile-first layout", "Lightweight static delivery"],
+          thumb: "LP",
+          image:
+            "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "UI polish & performance",
+          meta: "Because details matter",
+          short: "Micro-interactions, image discipline, and sensible structure so pages feel fast and intentional.",
+          body: "Polish is not only color—it is hover states, focus rings, image sizing, and avoiding layout shift. I tune what users feel when they land: confidence that the site was built with care.",
+          list: ["Hover & focus affordances", "Lazy images where it helps", "Layout stability & readable type"],
+          thumb: "UX",
+          image:
+            "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+      ],
+      skills: [
+        {
+          title: "Web development (core strength)",
+          meta: "Top rated for you",
+          short: "HTML, CSS, JavaScript, responsive design, modern component thinking.",
+          body: "This is my home ground: building interfaces that look sharp, load sensibly, and stay approachable for the next person who opens the codebase.",
+          list: ["HTML5 & semantic structure", "CSS layout & motion", "JavaScript (ES6+)", "Responsive / mobile-first"],
+          thumb: "WEB",
+          image:
+            "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "AI tools & workflow",
+          meta: "Because you build fast",
+          short: "Practical mastery of AI for code, copy, design iteration, and learning.",
+          body: "I use AI where it amplifies quality and speed—never as a black box I blindly trust. Verification, taste, and engineering fundamentals still run the show.",
+          list: ["LLM-assisted dev workflows", "Structured prompting", "Review & test discipline"],
+          thumb: "AI",
+          image:
+            "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "Engineering habits",
+          meta: "Strong match",
+          short: "Git, readable structure, accessibility awareness, performance mindset.",
+          body: "Execution is also how you organize work: small commits, clear naming, and thinking about who maintains the project next month.",
+          list: ["Git & collaboration", "a11y basics", "Performance common sense"],
+          thumb: "DEV",
+          image:
+            "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+      ],
+      education: [
+        {
+          title: "Bachelor of Computer Applications (BCA)",
+          meta: "Jagannath Institute of Management Sciences (JIMS)",
+          short: "Formal grounding in computing; deepest growth from hands-on web engineering and self-driven depth.",
+          body: "Completed BCA at Jagannath Institute of Management Sciences (JIMS), building a strong base in computer applications and software. What defines me now is what I ship: real sites, real interactions, and a standard of finish I'm proud to put my name on—execution over marks on a sheet.",
+          list: [
+            "Computer applications & software fundamentals",
+            "Project-led learning beyond the syllabus",
+            "Portfolio and delivery as the real transcript",
+          ],
+          thumb: "BCA",
+          image:
+            "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+        {
+          title: "Continuous learning — Web & AI",
+          meta: "Always streaming",
+          short: "Industry docs, courses, experiments, and shipping small wins on a steady cadence.",
+          body: "The field moves fast. I stay sharp by building, reading release notes, and stress-testing new tools against real tasks—not chasing hype, chasing capability.",
+          list: ["Framework docs & MDN-deep dives", "Side projects as curriculum", "AI tooling evaluated on real outcomes"],
+          thumb: "LEARN",
+          image:
+            "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=640&h=360&q=80",
+        },
+      ],
+    };
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function renderCard(item, index, altThumb) {
+      const baseThumb = altThumb ? "card-thumb alt" : "card-thumb";
+      const thumbClass = item.image ? `${baseThumb} has-image` : baseThumb;
+      const thumbInner = item.image
+        ? `<img src="${esc(item.image)}" alt="" loading="lazy" decoding="async" /><span class="thumb-shade" aria-hidden="true"></span><span class="thumb-initial">${esc(
+            item.thumb || ""
+          )}</span>`
+        : esc(item.thumb || "?");
+      return `
+        <article class="card" data-index="${index}" tabindex="0" role="button" aria-label="Open details: ${esc(item.title)}">
+          <div class="${thumbClass}">${thumbInner}</div>
+          <div class="card-body">
+            <div class="card-meta">${esc(item.meta)}</div>
+            <h3>${esc(item.title)}</h3>
+            <p>${esc(item.short)}</p>
+            ${
+              item.list && item.list.length
+                ? `<div class="skill-pills">${item.list
+                    .slice(0, 4)
+                    .map((t) => `<span>${esc(t)}</span>`)
+                    .join("")}</div>`
+                : ""
+            }
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRail(elId, items, altEvery) {
+      const el = document.getElementById(elId);
+      el.innerHTML = items.map((it, i) => renderCard(it, i, altEvery && i % 2 === 1)).join("");
+    }
+
+    const rails = {
+      "rail-featured": DATA.featured,
+      "rail-experience": DATA.experience,
+      "rail-projects": DATA.projects,
+      "rail-skills": DATA.skills,
+      "rail-education": DATA.education,
+    };
+
+    let openCollection = null;
+
+    function openDetail(collectionKey, index) {
+      const item = DATA[collectionKey][index];
+      if (!item) return;
+      openCollection = collectionKey;
+      document.getElementById("detail-title").textContent = item.title;
+      document.getElementById("detail-meta").textContent = item.meta;
+      document.getElementById("detail-body").textContent = item.body;
+      const urlWrap = document.getElementById("detail-url-wrap");
+      const urlA = document.getElementById("detail-url");
+      const rawUrl = item.url && String(item.url).trim();
+      const isHttp = rawUrl && /^https?:\/\//i.test(rawUrl);
+      const isMail = rawUrl && /^mailto:/i.test(rawUrl);
+      if (rawUrl && (isHttp || isMail)) {
+        urlWrap.hidden = false;
+        urlA.href = rawUrl;
+        if (isHttp) {
+          urlA.target = "_blank";
+          urlA.rel = "noopener noreferrer";
+          urlA.textContent = rawUrl.replace(/^https?:\/\//i, "");
+        } else {
+          urlA.removeAttribute("target");
+          urlA.removeAttribute("rel");
+          urlA.textContent = rawUrl.replace(/^mailto:/i, "");
+        }
+      } else {
+        urlWrap.hidden = true;
+        urlA.removeAttribute("href");
+        urlA.removeAttribute("target");
+        urlA.removeAttribute("rel");
+        urlA.textContent = "";
+      }
+      const ul = document.getElementById("detail-list");
+      if (item.list && item.list.length) {
+        ul.hidden = false;
+        ul.innerHTML = item.list.map((l) => `<li>${esc(l)}</li>`).join("");
+      } else {
+        ul.hidden = true;
+        ul.innerHTML = "";
+      }
+      document.getElementById("detail-backdrop").classList.add("open");
+      document.getElementById("detail-panel").classList.add("open");
+      document.getElementById("detail-close").focus();
+    }
+
+    function closeDetail() {
+      document.getElementById("detail-backdrop").classList.remove("open");
+      document.getElementById("detail-panel").classList.remove("open");
+      openCollection = null;
+    }
+
+    function wireRail(railId, collectionKey) {
+      const rail = document.getElementById(railId);
+      rail.addEventListener("click", (e) => {
+        const card = e.target.closest(".card");
+        if (!card) return;
+        openDetail(collectionKey, +card.dataset.index);
+      });
+      rail.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const card = e.target.closest(".card");
+        if (!card) return;
+        e.preventDefault();
+        openDetail(collectionKey, +card.dataset.index);
+      });
+    }
+
+    document.getElementById("hero-name").textContent = DATA.name;
+    document.getElementById("hero-tagline").textContent = DATA.tagline;
+    document.getElementById("footer-name").textContent = DATA.name;
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("nav-linkedin").href = DATA.linkedin;
+    document.getElementById("btn-linkedin").href = DATA.linkedin;
+    const navContact = document.getElementById("nav-email");
+    if (DATA.email && String(DATA.email).trim()) {
+      navContact.href = "mailto:" + String(DATA.email).trim();
+    } else {
+      navContact.style.display = "none";
+    }
+    document.getElementById("btn-resume").href = DATA.resumePdf || "#";
+
+    const badgesEl = document.getElementById("hero-badges");
+    badgesEl.innerHTML = DATA.badges
+      .map((b, i) => `<span class="badge${i === 1 ? " hot" : ""}">${esc(b)}</span>`)
+      .join("");
+
+    renderRail("rail-featured", DATA.featured, true);
+    renderRail("rail-experience", DATA.experience, true);
+    renderRail("rail-projects", DATA.projects, true);
+    renderRail("rail-skills", DATA.skills, true);
+    renderRail("rail-education", DATA.education, true);
+
+    wireRail("rail-featured", "featured");
+    wireRail("rail-experience", "experience");
+    wireRail("rail-projects", "projects");
+    wireRail("rail-skills", "skills");
+    wireRail("rail-education", "education");
+
+    document.getElementById("detail-close").addEventListener("click", closeDetail);
+    document.getElementById("detail-backdrop").addEventListener("click", closeDetail);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDetail();
+    });
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("nav").classList.toggle("scrolled", window.scrollY > 40);
+    });
+  </script>
+</body>
+</html>
